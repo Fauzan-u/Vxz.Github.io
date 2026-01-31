@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Verse - Fauzan Edition</title>
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: #121212;
+            --border-color: #2c2c2c;
+            --text-gray: #888;
+            --accent-color: #f0f0f0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            width: 350px;
+            background: #000;
+            padding: 25px;
+            border-radius: 30px;
+            border: 1px solid #1a1a1a;
+            box-shadow: 0 0 50px rgba(0,0,0,0.9);
+        }
+
+        /* Kartu Profil Tanpa Gambar */
+        .profile-card {
+            background: linear-gradient(145deg, #1e1e1e, #0a0a0a);
+            border: 1px solid #333;
+            border-radius: 25px;
+            padding: 25px 20px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: inset 0 0 15px rgba(255,255,255,0.05);
+        }
+
+        .name-tag { 
+            font-size: 24px; 
+            font-weight: bold; 
+            letter-spacing: 5px; 
+            margin-bottom: 5px; 
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+
+        .exp-tag { 
+            font-size: 11px; 
+            color: var(--text-gray); 
+            letter-spacing: 1px;
+            font-family: monospace;
+        }
+
+        /* Input & Form */
+        .input-group {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 15px;
+            border: 1px solid #222;
+        }
+
+        .label-text { 
+            font-size: 14px; 
+            color: #efefef; 
+            margin-bottom: 8px; 
+            display: block; 
+            font-weight: 500;
+        }
+
+        input, select {
+            width: 100%;
+            background: #080808;
+            border: 1px solid #333;
+            padding: 14px;
+            border-radius: 12px;
+            color: white;
+            box-sizing: border-box;
+            outline: none;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            border-radius: 20px;
+            border: none;
+            background: var(--accent-color);
+            color: #000;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:active { transform: scale(0.95); }
+
+        .secondary-btn {
+            background: transparent;
+            color: #555;
+            font-size: 12px;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .hidden { display: none; }
+        
+        #statusLog {
+            font-size: 11px;
+            color: #00ff00;
+            text-align: center;
+            margin-top: 12px;
+            font-family: monospace;
+            min-height: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="loginScreen" class="container">
+    <h2 style="text-align: center; letter-spacing: 4px; margin-bottom: 30px;">DARK VERSE</h2>
+    <div class="input-group">
+        <input type="text" id="userIn" placeholder="Nama Pengguna">
+        <input type="password" id="passIn" placeholder="Kata Sandi" style="margin-top:12px;">
+    </div>
+    <button onclick="login()">MASUK</button>
+    <center><button class="secondary-btn" onclick="switchScreen('regScreen')">Daftar Akun Baru</button></center>
+</div>
+
+<div id="regScreen" class="container hidden">
+    <h2 style="text-align: center; letter-spacing: 4px;">PENDAFTARAN</h2>
+    <div class="input-group">
+        <input type="text" id="regUser" placeholder="Username Baru">
+        <input type="password" id="regPass" placeholder="Password Baru" style="margin-top:12px;">
+    </div>
+    <button onclick="register()">BUAT AKUN</button>
+    <center><button class="secondary-btn" onclick="switchScreen('loginScreen')">Kembali ke Login</button></center>
+</div>
+
+<div id="dashScreen" class="container hidden">
+    <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 25px; padding: 0 10px;">
+        <span style="cursor:pointer">☰</span> 
+        <b style="letter-spacing: 2px; font-size: 18px;">Dark Verse</b> 
+        <span style="cursor:pointer">👤</span>
+    </div>
+
+    <div class="profile-card">
+        <div class="name-tag" id="displayName">@FAUZAN</div>
+        <div class="exp-tag">PERAN: MEMBER • BERLAKU: 2026-01-31</div>
+    </div>
+
+    <div class="input-group">
+        <span class="label-text">Nomor Target</span>
+        <input type="text" id="targetNum" placeholder="+62xxxxxxxxxx" oninput="this.value = this.value.replace(/[^0-9+]/g, '');">
+    </div>
+
+    <div class="input-group">
+        <span class="label-text">Pilih Modul Bug</span>
+        <select id="bugList">
+            <option>— Pilih Bug —</option>
+            <option>Lumpuhkan Android V1 (Freeze)</option>
+            <option>Lumpuhkan Android V2 (Bootloop)</option>
+            <option>Crash Sistem iOS / iPhone</option>
+            <option>Delay Pesan Maksimal</option>
+            <option>Loop Loading Tanpa Batas</option>
+            <option>Pesan Kosong (Ghost)</option>
+            <option>Injeksi Kernel Panic</option>
+            <option>Kerusakan Database</option>
+        </select>
+    </div>
+
+    <button id="execBtn" onclick="execute()">EKSEKUSI SEKARANG</button>
+    <div id="statusLog">SISTEM SIAP</div>
+</div>
+
+<script>
+    let validUser = "Fauzan01";
+    let validPass = "yanzz";
+
+    function switchScreen(id) {
+        document.getElementById('loginScreen').classList.add('hidden');
+        document.getElementById('regScreen').classList.add('hidden');
+        document.getElementById('dashScreen').classList.add('hidden');
+        document.getElementById(id).classList.remove('hidden');
+    }
+
+    function register() {
+        const u = document.getElementById('regUser').value;
+        const p = document.getElementById('regPass').value;
+        if(u && p) {
+            validUser = u; validPass = p;
+            alert("Sukses: Akun '" + u + "' berhasil dibuat.");
+            switchScreen('loginScreen');
+        } else { alert("Kesalahan: Data tidak boleh kosong."); }
+    }
+
+    function login() {
+        const u = document.getElementById('userIn').value;
+        const p = document.getElementById('passIn').value;
+        if(u === validUser && p === validPass) {
+            document.getElementById('displayName').innerText = "@" + u.toUpperCase();
+            switchScreen('dashScreen');
+        } else { alert("Akses Ditolak: Periksa nama pengguna atau sandi."); }
+    }
+
+    function execute() {
+        const target = document.getElementById('targetNum').value;
+        const bug = document.getElementById('bugList').value;
+        const btn = document.getElementById('execBtn');
+        const log = document.getElementById('statusLog');
+
+        if (target.trim() === "") {
+            alert("KESALAHAN SISTEM: Nomor target wajib diisi!");
+            return;
+        }
+
+        if (bug === "— Pilih Bug —") {
+            alert("KESALAHAN SISTEM: Modul bug belum dipilih!");
+            return;
+        }
+
+        btn.disabled = true;
+        btn.innerText = "MENGIRIM...";
+        log.style.color = "#ffaa00";
+        log.innerText = "Menginisialisasi Server...";
+        
+        setTimeout(() => {
+            log.innerText = "Membypass Protokol Keamanan...";
+            setTimeout(() => {
+                log.innerText = "Mengirim Paket ke " + target + "...";
+                setTimeout(() => {
+                    alert("PERINTAH TERKIRIM: " + bug + " telah dieksekusi ke nomor " + target);
+                    btn.disabled = false;
+                    btn.innerText = "EKSEKUSI SEKARANG";
+                    log.style.color = "#00ff00";
+                    log.innerText = "TUGAS SELESAI";
+                }, 1500);
+            }, 1500);
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>
